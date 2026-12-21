@@ -1,0 +1,11 @@
+{
+  "name": "mis-practicas",
+  "version": "1.0.0",
+  "main": "electron.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^45.8.2"
+  }
+}

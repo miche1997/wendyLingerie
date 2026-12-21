@@ -206,3 +206,37 @@ tarjetas5.forEach((tarjeta) => {
     });
   }
 });
+// Función para cargar productos desde tu API de Spring Boot
+async function cargarProductos() {
+  try {
+    const respuesta = await fetch("http://localhost:8080/api/productos");
+    const productos = await respuesta.json();
+
+    console.log("Productos recibidos:", productos);
+
+    const contenedor = document.getElementById("lista-productos"); // Cambia por el id real de tu HTML
+    if (!contenedor) return;
+
+    contenedor.innerHTML = ""; // Limpia el contenido previo
+
+    productos.forEach((producto) => {
+      const tarjeta = document.createElement("div");
+      tarjeta.classList.add("producto-card");
+
+      tarjeta.innerHTML = `
+        <img src="${producto.imagenUrl || 'ruta-imagen-por-defecto.jpg'}" alt="${producto.nombre}">
+        <h3>${producto.nombre}</h3>
+        <p>${producto.descripcion || ''}</p>
+        <p class="precio">$${producto.precio}</p>
+        <p class="tallas">Tallas: ${producto.tallas || 'Única'}</p>
+      `;
+
+      contenedor.appendChild(tarjeta);
+    });
+  } catch (error) {
+    console.error("Error al conectar con la API:", error);
+  }
+}
+
+// Ejecutar al cargar la página
+cargarProductos();
